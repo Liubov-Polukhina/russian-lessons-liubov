@@ -6,6 +6,7 @@ function setLanguage(language){document.documentElement.lang=language;document.q
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.language)));setLanguage(localStorage.getItem('liubov-language')||'en');
 document.querySelector('.menu-toggle').addEventListener('click',()=>{const header=document.querySelector('.topbar'),open=header.classList.toggle('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded',open)});
 
+
 Object.assign(copy.en,{goalsEyebrow:'YOUR GOALS',goalsTitle:'A lesson for every <em>next step.</em>',goalsIntro:'Students come to me for exam preparation, university entrance exams, interview preparation and more confident everyday speaking.',goal1:'Test of Russian as a Foreign Language (TORFL)',goal2:'University entrance exams',goal3:'Interview preparation for Russian companies',goal4:'A stronger active vocabulary and more confident speaking',goal5:'Everyday Russian with a Russian-speaking partner or family',goalsNote:'And you don’t need a specific goal to get started. If you’re simply curious about Russian, we can make learning it interesting, lively and fun.'});
 Object.assign(copy.es,{goalsEyebrow:'TUS OBJETIVOS',goalsTitle:'Una clase para cada <em>paso.</em>',goalsIntro:'Mis estudiantes acuden a mí para preparar exámenes, las pruebas de acceso a la universidad, entrevistas y para hablar con más seguridad en el día a día.',goal1:'TORFL, o Test of Russian as a Foreign Language',goal2:'Pruebas de acceso a la universidad',goal3:'Preparación de entrevistas con empresas rusas',goal4:'Más seguridad al hablar y un vocabulario activo más amplio',goal5:'Hablar ruso en el día a día con tu pareja o familiares rusohablantes',goalsNote:'Y no hace falta tener un objetivo concreto para empezar. Si simplemente te da curiosidad el ruso, podemos hacer que aprenderlo sea interesante, cercano y divertido.'});
 const goalStyle=document.createElement('style');goalStyle.textContent='.goals{background:#fffaf2}.goals-grid{display:grid;grid-template-columns:1fr 1fr;gap:11vw}.goals h2{font-size:clamp(37px,4.3vw,64px);letter-spacing:-.04em}.goals-grid p,.goals-note{color:#526055}.goals-grid ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.goals-grid li{border-bottom:1px solid var(--line);padding:13px 0;font:500 17px Playfair Display}.goals-note{max-width:620px;margin:42px 0 0}.goals-note:before{content:"✦";color:#bc684e;margin-right:12px}@media(max-width:850px){.goals-grid{grid-template-columns:1fr;gap:28px}}';document.head.append(goalStyle);
@@ -16,3 +17,55 @@ document.querySelectorAll('[data-language]').forEach(x=>x.addEventListener('clic
 document.querySelector('[data-i18n="privacy"]').href='privacy.html';document.querySelector('[data-i18n="termsLink"]').href='terms.html';
 const lexend=document.createElement('link');lexend.rel='stylesheet';lexend.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap';document.head.append(lexend);const typeStyle=document.createElement('style');typeStyle.textContent="h1,h2,h3,.goals-grid li{font-family:'Lexend',sans-serif!important;font-style:normal!important;font-weight:500!important;letter-spacing:-.035em}.goals-grid li{font-size:16px!important;letter-spacing:0!important;font-weight:400!important}";document.head.append(typeStyle);
 copy.en.heroNote='Learn at your pace, speak Russian with confidence.';copy.es.heroNote='Aprende a tu ritmo, habla ruso con confianza.';const heroNote=document.querySelector('.hero-note');document.querySelector('.hero-copy').append(heroNote);heroNote.textContent=copy[document.documentElement.lang].heroNote;const emailLink=document.createElement('a');emailLink.className='contact-email';emailLink.href='mailto:lm-forwork@hotmail.com';emailLink.textContent='lm-forwork@hotmail.com';document.querySelector('.contact>div').append(emailLink);const heroStyle=document.createElement('style');heroStyle.textContent='.hero{align-items:start;padding-top:115px}.hero-copy{margin-top:35px}.hero-copy .hero-note{position:static;transform:none;margin:22px 0 0;font:italic 16px Playfair Display,serif;color:var(--clay)}.contact-email{display:block;color:#fff;margin-top:24px;font-size:14px;text-decoration:none}@media(max-width:650px){.hero{padding-top:96px;min-height:720px}.hero-copy{margin-top:0}.hero-copy .hero-note{font-size:14px;margin-top:17px}.portrait-wrap{bottom:42px}}';document.head.append(heroStyle);
+
+
+
+// Responsive polish and accessible scroll reveals.
+const modernStyle = document.createElement('style');
+modernStyle.textContent = [
+  'html{scroll-padding-top:82px;scroll-behavior:smooth}',
+  'body{overflow-x:hidden}',
+  '.topbar{position:fixed;transition:background .25s ease,backdrop-filter .25s ease,box-shadow .25s ease}',
+  '.topbar.scrolled{background:rgba(247,242,233,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(41,56,45,.08)}',
+  'nav a{position:relative;transition:color .2s ease}',
+  'nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--clay);transition:right .22s ease}',
+  'nav a:hover:after,nav a:focus-visible:after{right:0}',
+  '.button,.text-link,.plan{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,background-color .2s ease}',
+  '.button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(41,56,45,.16)}',
+  '.plan:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(41,56,45,.09)}',
+  '.text-link:hover{color:var(--clay)}',
+  ':focus-visible{outline:3px solid #e6a483;outline-offset:4px}',
+  '.contact input:not([type=checkbox]):focus,.contact select:focus,.contact textarea:focus{border-color:#fff;box-shadow:0 2px 0 rgba(255,255,255,.55)}',
+  '.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease var(--reveal-delay,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}',
+  '.reveal.is-visible{opacity:1;transform:translateY(0)}',
+  '@media(max-width:900px){.topbar{padding-inline:6vw;gap:14px}nav{gap:15px;margin-right:18px}nav a{font-size:10px}.hero{grid-template-columns:minmax(0,1.05fr) minmax(235px,.95fr);min-height:640px;padding:118px 7vw 90px;gap:4vw;align-items:center}.hero-copy{grid-column:1;margin:0;padding:0;align-self:center}.portrait-wrap{position:relative;grid-column:2;right:auto;bottom:auto;width:min(38vw,340px);justify-self:end;align-self:center}.hero h1{font-size:clamp(48px,6.6vw,72px)}.hero-copy .hero-note{position:static;transform:none;margin:20px 0 0;font:italic 16px Playfair Display,serif;color:var(--clay)}.section{padding-inline:8vw}.contact{padding-inline:8vw}}',
+  '@media(max-width:700px){.topbar{height:70px;padding:0 6vw}.topbar nav{display:none}.menu-toggle{display:block;border:0;background:transparent;color:var(--ink);font:600 11px DM Sans,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-left:auto;margin-right:12px;padding:10px 0}.topbar.open{height:220px;min-height:220px;align-items:flex-start;padding-top:22px;background:rgba(247,242,233,.97);backdrop-filter:blur(14px)}.topbar.open nav{display:flex;position:absolute;top:76px;left:6vw;right:6vw;flex-direction:column;gap:12px;margin:0}.topbar.open nav a{font-size:12px}.hero{display:block;min-height:auto;padding:104px 7vw 58px}.hero-copy{margin:0;padding:0}.hero h1{font-size:clamp(42px,10.8vw,60px)}.hero .intro{font-size:16px;max-width:38ch;margin:21px 0 24px}.hero .button{max-width:100%}.portrait-wrap{position:relative;right:auto;bottom:auto;width:min(72vw,330px);margin:36px auto 0}.circle{width:94px;height:94px;top:18px;left:-12px}.hero-copy .hero-note{font-size:14px;margin-top:16px}.section{padding:clamp(64px,12vw,82px) 7vw}.about-grid,.method,.goals-grid{grid-template-columns:1fr;gap:25px}.about h2,.method h2,.lessons h2,.contact h2,.goals h2{font-size:clamp(36px,9vw,54px)}.section-heading{display:block;margin-bottom:32px}.section-heading>p{margin-top:12px}.plans{grid-template-columns:1fr;gap:12px}.plan{padding:24px 21px}.plan.trial{grid-column:auto;display:flex;gap:12px;align-items:flex-start}.plan.trial .text-link{margin-top:5px}.contact{padding:72px 7vw;grid-template-columns:1fr;gap:30px}.contact form{grid-template-columns:1fr;gap:18px}.contact form .wide{grid-column:auto}.contact input:not([type=checkbox]),.contact select,.contact textarea{min-height:44px}.contact .check{align-items:flex-start;line-height:1.45}footer{padding:24px 7vw;min-height:120px;align-items:flex-start;flex-direction:column;justify-content:center;gap:9px}}',
+  '@media(max-width:390px){.hero h1{font-size:40px}.topbar{padding-inline:5vw}.hero{padding-inline:6vw}.hero .button{gap:12px;padding:14px}.plan.trial{padding:21px 18px}.contact{padding-inline:6vw}}',
+  '@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}'
+].join('\n');
+document.head.append(modernStyle);
+
+const revealTargets = document.querySelectorAll('.about-grid > *, .goals-grid > *, .goals-note, .method > *, .section-heading, .plan, .contact > *');
+const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' }) : null;
+revealTargets.forEach((element, index) => {
+  element.classList.add('reveal');
+  element.style.setProperty('--reveal-delay', ((index % 3) * 75) + 'ms');
+  if (revealObserver) revealObserver.observe(element);
+  else element.classList.add('is-visible');
+});
+
+const stickyHeader = document.querySelector('.topbar');
+const updateStickyHeader = () => stickyHeader.classList.toggle('scrolled', window.scrollY > 24);
+updateStickyHeader();
+window.addEventListener('scroll', updateStickyHeader, { passive: true });
+document.querySelectorAll('.topbar nav a').forEach(link => link.addEventListener('click', () => {
+  stickyHeader.classList.remove('open');
+  document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+}));
